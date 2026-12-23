@@ -121,10 +121,6 @@
     .photo-slot .placeholder-icon { font-size: 33px; display: block; margin-bottom: 10px; }
     .photo-slot .placeholder-text { font: italic 15px/1.4 var(--serif); }
     .photo-caption { font: italic 15px var(--serif); text-align: center; padding-top: 13px; color: #754052; }
-    .memory-tools { text-align: center; margin-top: 26px; }
-    .memory-tools p { margin: 10px auto 0; max-width: 560px; font-size: 11px; color: #a17b87; line-height: 1.6; }
-    .upload-photos { display: inline-flex; align-items: center; gap: 8px; border: 1px dashed #dd8298; color: var(--wine); border-radius: 999px; padding: 12px 17px; background: #fff8fa; font-size: 12px; font-weight: 800; }
-    .upload-photos input { display: none; }
     .letter-card { width: min(790px,100%); margin: 0 auto; position: relative; padding: clamp(28px,6vw,58px); border-radius: 8px 28px 8px 28px; background: linear-gradient(135deg,#fffdf9,#fff4f1); box-shadow: 0 20px 60px rgba(132,61,77,.12); border: 1px solid #f7dfdd; }
     .letter-card::before { content: ""; position: absolute; top: 12px; right: 14px; width: 60px; height: 60px; border-top: 1px solid #edc8c9; border-right: 1px solid #edc8c9; }
     .letter-top { font: italic 18px var(--serif); color: #b2506b; margin-bottom: 25px; }
@@ -213,17 +209,13 @@
       <div class="section-heading">
         <div class="eyebrow">Little pieces of us</div>
         <h2>Moments worth keeping</h2>
-        <p>Some memories deserve their own little space. Add your favourite photos to these frames.</p>
+        <p>A few favourite moments, saved here just for you.</p>
       </div>
       <div class="memory-wrap">
         <div class="memory-grid" id="memoryGrid">
-          <div class="polaroid" style="--tilt:-2deg"><div class="photo-slot"><div><span class="placeholder-icon">📷</span><span class="placeholder-text">A favourite<br>memory goes here</span></div></div><div class="photo-caption">A moment to keep ♡</div></div>
-          <div class="polaroid" style="--tilt:2deg"><div class="photo-slot"><div><span class="placeholder-icon">🌷</span><span class="placeholder-text">One of those<br>happy days</span></div></div><div class="photo-caption">My kind of happiness</div></div>
-          <div class="polaroid" style="--tilt:1deg"><div class="photo-slot"><div><span class="placeholder-icon">✨</span><span class="placeholder-text">A little moment<br>that means a lot</span></div></div><div class="photo-caption">A little bit of magic</div></div>
-        </div>
-        <div class="memory-tools">
-          <label class="upload-photos">＋ Choose photos for the frames <input id="photoFiles" type="file" accept="image/*" multiple /></label>
-          <p>Photo preview is local to the device where files are selected. To include photos in the shared website, place them in the project and use the photo instructions in the README.</p>
+          <div class="polaroid" style="--tilt:-2deg"><div class="photo-slot"><img src="assets/pen.jpeg" alt="Penguin smiling with her eyes closed outdoors" loading="lazy" decoding="async"></div><div class="photo-caption">A moment to keep ♡</div></div>
+          <div class="polaroid" style="--tilt:2deg"><div class="photo-slot"><img src="assets/pengu.jpeg" alt="Penguin smiling indoors" loading="lazy" decoding="async"></div><div class="photo-caption">My kind of happiness</div></div>
+          <div class="polaroid" style="--tilt:1deg"><div class="photo-slot"><img src="assets/peng.jpeg" alt="A close-up portrait of Penguin" loading="lazy" decoding="async"></div><div class="photo-caption">A little bit of magic</div></div>
         </div>
       </div>
     </section>
@@ -337,24 +329,6 @@
     music.addEventListener('ended', () => {
       musicToggle.textContent = '♫ Play music';
       musicToggle.setAttribute('aria-pressed', 'false');
-    });
-
-    $('#photoFiles').addEventListener('change', (event) => {
-      const files = Array.from(event.target.files || []).filter((file) => file.type.startsWith('image/')).slice(0, 3);
-      const slots = document.querySelectorAll('.photo-slot');
-      files.forEach((file, index) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          slots[index].innerHTML = '';
-          const image = document.createElement('img');
-          image.src = reader.result;
-          image.alt = 'Selected memory photo ' + (index + 1);
-          slots[index].appendChild(image);
-        };
-        reader.readAsDataURL(file);
-      });
-      if (files.length) showToast(files.length + ' photo preview' + (files.length > 1 ? 's' : '') + ' added on this device.');
-      if ((event.target.files || []).length > 3) showToast('The gallery has three frames, so only the first three photos are shown.');
     });
 
     $('#revealButton').addEventListener('click', () => {
