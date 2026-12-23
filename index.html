@@ -264,7 +264,7 @@
     <footer class="footer">A little website. A very big feeling. <span>♥</span></footer>
   </main>
 
-  <audio id="backgroundMusic" loop preload="none"></audio>
+  <audio id="backgroundMusic" src="assets/Manwaye-batiya.mp3" loop preload="none"></audio>
   <div class="toast" id="toast" role="status"></div>
 
   <script>
@@ -317,7 +317,7 @@
 
     musicToggle.addEventListener('click', async () => {
       if (!music.src) {
-        showToast('Add a song first using “＋ Add song”. 🎵');
+        showToast('Choose a song first using “＋ Add song”. 🎵');
         return;
       }
       if (music.paused) {

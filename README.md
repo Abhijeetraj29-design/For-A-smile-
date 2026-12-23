@@ -18,4 +18,4 @@ The entry page is `index.html` in the repository root. Push changes to the conne
 
 The photo frames currently preview images selected from the visitor's device; those selections are not saved to the website. To share photos with all visitors, add the image files to the project and update the HTML to reference them.
 
-Music is also selected locally by each visitor. To provide a shared track, add an audio file to the project and update the page to reference it.
+The website includes `assets/Manwaye-batiya.mp3` as its shared background track. Visitors can start or pause it with the music button. The optional **Add song** control lets a visitor play a different track locally on their own device.
